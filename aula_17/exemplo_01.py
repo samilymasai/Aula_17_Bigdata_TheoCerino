@@ -1,10 +1,17 @@
+# pip install python-dotenv
 from sqlalchemy import create_engine
+from dotenv import load_dotenv # Necessário para trabalhar com .env
 import pandas as pd 
+import os
 
-host = 'localhost'
-user = 'root'
-password = ''
-database = 'gestão-comercial'
+load_dotenv()
+
+host = os.getenv('DB_HOST')
+user = os.getenv('DB_USER')
+password = os.getenv('DB_PASSWORD')
+database = os.getenv('DB_DATABASE')
+
+
 
 engine = create_engine(
     f'mysql+pymysql://{user}:{password}@{host}/{database}'
